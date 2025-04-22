@@ -37,5 +37,5 @@ public abstract class AbstractCompany {
 
     // when a share is purchased
     // create a share object to represent the share in its current state
-        // decrement numShares
+    // decrement numShares
 }

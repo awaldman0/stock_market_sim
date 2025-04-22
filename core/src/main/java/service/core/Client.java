@@ -18,8 +18,8 @@ public class Client implements Serializable {
 
     public Client() {}
     // BankAccount
-        // accountId
-        // double balance
+    // accountId
+    // double balance
     // Portfolio
-        // List<Share> shareHoldings
+    // List<Share> shareHoldings
 }
