@@ -1,0 +1,69 @@
+openapi: 3.1.1
+info:
+  title: Market Service API
+  version: 1.0.0
+paths:
+  /companies:
+    get:
+      summary: Gets all companies in market
+      description: >
+        The stock market is comprised of several companies. 
+        The resource is utilized to fetch information about these companies.
+      operationId: getCompanies
+      responses:
+  /companies/{companyId}:
+    get:
+      summary: Gets a company by company ID
+      description: >
+        Each company is represented by a unique ID.
+        The stock market is comprised of several companies.
+        The resource represents an individual companies information.
+      operationId: getCompany
+      parameters: # list of parameters, must define each starting with -
+        - name: companyId
+          in: path # location of parameter - e.g. companyId located in url path
+          description: Company ID
+          required: true # path parameters always required
+          schema: # define structure of parameter
+            type: string
+      responses:
+  # Note on use of path parameters vs. query
+  # query is used to filter, search, or modify request to resource
+    # e.g. GET /companies?id=123 - search for companies with ID 123
+  # path represents a specific resource, use when directly addressing
+    # e.g. POST /companies/123/buy - buy shares from company 123
+  /companies/{companyId}/buy:
+    # resource modification with POST, PUT, PATCH should occur in request body
+    post:
+      summary: Buys shares from company by company ID
+      description: >
+        Each company is represented by a unique ID.
+        The resource allows for the purchase of shares from the specified company.
+        The quantity of shares to purchase is indicated in the request body.
+      operationId: buyShares
+      parameters:
+        - name: companyId
+          in: path
+          description: Company ID
+          required: true
+          schema:
+            type: string
+      requestBody:
+      responses:
+  /companies/{companyId}/sell:
+    post:
+      summary: Sells a companies shares by company ID
+      description: >
+        Each company is represented by a unique ID.
+        The resource allows for clients to sell their shares associated with the company.
+        The quantity of shares to sell is indicated in the request body.
+      operationId: sellShares
+      parameters:
+        - name: companyId
+          in: path
+          description: Company ID
+          required: true
+          schema:
+            type: string
+      requestBody:
+      responses:
