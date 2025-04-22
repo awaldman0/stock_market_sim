@@ -1,3 +1,5 @@
-# ignore build artifacts / .class files
+# ignore build artifacts
 /target/
 /.idea/
+# IntelliJ specific files
+/*.iml
