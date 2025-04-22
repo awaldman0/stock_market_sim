@@ -15,6 +15,9 @@ public class MarketService {
     - sellShares
     - getSharePrices
     - getCompanyInfo
+    - something to think about implementing: maintaining a trade history
+        - a trade also seems an intuitive response for purchasing / selling shares
+        - and a trade stub can be returned and added to the trade history
      */
     @Value("${server.port}")
     private int serverPort;

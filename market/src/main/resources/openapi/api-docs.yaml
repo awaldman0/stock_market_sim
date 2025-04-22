@@ -11,6 +11,14 @@ paths:
         The resource is utilized to fetch information about these companies.
       operationId: getCompanies
       responses:
+        "200":
+          description: OK.
+          content:
+            application/json:
+        "404":
+          description: Companies not found.
+          content:
+            application/json:
   /companies/{companyId}:
     get:
       summary: Gets a company by company ID
@@ -27,6 +35,18 @@ paths:
           schema: # define structure of parameter
             type: string
       responses:
+        "200":
+          description: OK.
+          content:
+            application/json:
+        "400":
+          description: Bad Request. Company ID is in an invalid format.
+          content:
+            application/json:
+        "404":
+          description: Company with specified ID was not found.
+          content:
+            application/json:
   # Note on use of path parameters vs. query
   # query is used to filter, search, or modify request to resource
     # e.g. GET /companies?id=123 - search for companies with ID 123
@@ -50,6 +70,18 @@ paths:
             type: string
       requestBody:
       responses:
+        "200":
+          description: Shares purchased.
+          content:
+            application/json:
+        "400":
+          description: Bad request. Company ID in an invalid format.
+          content:
+            application/json:
+        "404":
+          description: Company with specified ID not found.
+          content:
+            application/json:
   /companies/{companyId}/sell:
     post:
       summary: Sells a companies shares by company ID
@@ -67,3 +99,58 @@ paths:
             type: string
       requestBody:
       responses:
+        "200":
+          description: Shares sold.
+          content:
+            application/json:
+        "400":
+          description: Bad request. Company ID in an invalid format.
+          content:
+            application/json:
+        "404":
+          description: Company with specified ID not found.
+          content:
+            application/json:
+# Descriptions of common components
+components:
+  responses:
+    # define common error responses, reference in individual path spec
+  # Schemas for response bodies
+  schemas:
+    Trade:
+      type: object
+      properties:
+        clientId:
+          type: integer
+        companyId:
+          type: integer
+        companyName:
+          type: string
+        quantityPurchased:
+          type: number
+        sharePrice:
+          type: number
+      required:
+        - clientId
+        - companyId
+        - companyName
+        - quantityPurchased
+        - sharePrice
+    Company:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        sharePrice:
+          type: number
+        shareMultiplier:
+          type: number
+        numShares:
+          type: integer
+      required:
+        - id
+        - name
+        - sharePrice
+        - numShares
