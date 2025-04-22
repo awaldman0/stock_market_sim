@@ -1,14 +1,16 @@
 package service.core;
 
 public class Trade {
-    private Client client;
+    private int clientId;
+    private int companyId;
+    private String companyName;
     private double sharePrice;
     private int quantityPurchased;
-    private String companyName;
     // maybe private String purchaseTime;
 
-    public Trade(Client client, double sharePrice, int quantityPurchased, String companyName) {
-        this.client = client;
+    public Trade(int clientId, int companyId, String companyName, double sharePrice, int quantityPurchased) {
+        this.clientId = clientId;
+        this.companyId = companyId;
         this.sharePrice = sharePrice;
         this.quantityPurchased = quantityPurchased;
         this.companyName = companyName;

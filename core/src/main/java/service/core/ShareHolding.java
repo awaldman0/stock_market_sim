@@ -1,12 +1,14 @@
 package service.core;
 
 public class ShareHolding {
-    private String name; // company
+    private int companyId;
+    private String companyName; // company
     private double value; // overall value value += (quantity * sharePrice)
     private int quantity;
 
-    public ShareHolding(String name, double value, int quantity) {
-        this.name = name;
+    public ShareHolding(int companyId, String companyName, double value, int quantity) {
+        this.companyId = companyId;
+        this.companyName = companyName;
         this.value = value;
         this.quantity = quantity;
     }
