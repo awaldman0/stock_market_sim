@@ -5,27 +5,30 @@ info:
 paths:
   /companies:
     get:
-      summary: Gets all companies in market
+      summary: Retrieve all companies in market
       description: >
-        The stock market is comprised of several companies. 
-        The resource is utilized to fetch information about these companies.
+        Retrieves a list of all companies currently available in the market.
       operationId: getCompanies
       responses:
         "200":
-          description: OK.
+          description: A list of companies
           content:
             application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Company"
         "404":
           description: Companies not found.
           content:
             application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /companies/{companyId}:
     get:
-      summary: Gets a company by company ID
+      summary: Retrieves a company by its unique ID.
       description: >
-        Each company is represented by a unique ID.
-        The stock market is comprised of several companies.
-        The resource represents an individual companies information.
+        Retrieves details of a company identified by its unique ID.
       operationId: getCompany
       parameters: # list of parameters, must define each starting with -
         - name: companyId
@@ -36,17 +39,15 @@ paths:
             type: string
       responses:
         "200":
-          description: OK.
+          description: A company
           content:
             application/json:
+              schema:
+                $ref: "#/components/schemas/Company"
         "400":
-          description: Bad Request. Company ID is in an invalid format.
-          content:
-            application/json:
+          $ref: "#/components/responses/InvalidCompanyId"
         "404":
-          description: Company with specified ID was not found.
-          content:
-            application/json:
+          $ref: "#/components/responses/CompanyNotFound"
   # Note on use of path parameters vs. query
   # query is used to filter, search, or modify request to resource
     # e.g. GET /companies?id=123 - search for companies with ID 123
@@ -69,26 +70,23 @@ paths:
           schema:
             type: string
       requestBody:
+        $ref: "#/components/requestBodies/TradeRequestBody"
       responses:
         "200":
           description: Shares purchased.
           content:
             application/json:
+              schema:
+                $ref: "#/components/schemas/Trade"
         "400":
-          description: Bad request. Company ID in an invalid format.
-          content:
-            application/json:
+          $ref: "#/components/responses/InvalidCompanyId"
         "404":
-          description: Company with specified ID not found.
-          content:
-            application/json:
+          $ref: "#/components/responses/CompanyNotFound"
   /companies/{companyId}/sell:
     post:
-      summary: Sells a companies shares by company ID
+      summary: Sells shares of a company by ID
       description: >
-        Each company is represented by a unique ID.
-        The resource allows for clients to sell their shares associated with the company.
-        The quantity of shares to sell is indicated in the request body.
+        Allows clients to sell their shares in the specified company.
       operationId: sellShares
       parameters:
         - name: companyId
@@ -98,25 +96,67 @@ paths:
           schema:
             type: string
       requestBody:
+        $ref: "#/components/requestBodies/TradeRequestBody"
       responses:
         "200":
           description: Shares sold.
           content:
             application/json:
+              schema:
+                $ref: "#/components/schemas/Trade"
         "400":
-          description: Bad request. Company ID in an invalid format.
-          content:
-            application/json:
+          $ref: "#/components/responses/InvalidCompanyId"
         "404":
-          description: Company with specified ID not found.
-          content:
-            application/json:
+          # ref is used to reference common components
+          # '#/' is a JSON pointer
+          # '#' refers to current document and path follows
+          $ref: "#/components/responses/CompanyNotFound"
+
+
 # Descriptions of common components
 components:
+  # define common HTTP response blocks
   responses:
-    # define common error responses, reference in individual path spec
-  # Schemas for response bodies
+    InvalidCompanyId:
+      description: Bad request. Company ID in an invalid format.
+      content:
+        application/json:
+          # response must follow structure defined in Error schema
+          schema:
+            $ref: "#/components/schemas/Error"
+    CompanyNotFound:
+      description: Company with specified ID not found.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  # defining common HTTP request bodies
+  requestBodies:
+    TradeRequestBody:
+      required: true # payload is required
+      description: Payload for buying or selling shares
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              quantity:
+                type: integer
+                description: Number of shares to trade.
+            required:
+              - quantity # quantity property is required in payload object
+  # Define common data models (e.g response / request structure)
   schemas:
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+      required:
+        - code
+        - message
     Trade:
       type: object
       properties:
