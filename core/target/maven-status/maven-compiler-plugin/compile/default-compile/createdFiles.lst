@@ -1,0 +1,5 @@
+service\core\AbstractCompany.class
+service\core\BankAccount.class
+service\core\Client.class
+service\core\ShareHolding.class
+service\core\Trade.class
