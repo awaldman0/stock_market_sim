@@ -1,9 +1,0 @@
-.openapi-generator-ignore
-README.md
-pom.xml
-src/gen/java/main/org/openapitools/api/ApiUtil.java
-src/gen/java/main/org/openapitools/api/CompaniesApi.java
-src/gen/java/main/org/openapitools/model/BuySharesRequest.java
-src/gen/java/main/org/openapitools/model/Company.java
-src/gen/java/main/org/openapitools/model/Error.java
-src/gen/java/main/org/openapitools/model/Trade.java
