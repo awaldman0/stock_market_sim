@@ -6,8 +6,6 @@ paths:
   /companies:
     get:
       summary: Retrieve all companies in market
-      description: >
-        Retrieves a list of all companies currently available in the market.
       operationId: getCompanies
       responses:
         "200":
@@ -24,11 +22,11 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+    post:
+      summary: Add a company to the market.
   /companies/{companyId}:
     get:
       summary: Retrieves a company by its unique ID.
-      description: >
-        Retrieves details of a company identified by its unique ID.
       operationId: getCompany
       parameters: # list of parameters, must define each starting with -
         - name: companyId
@@ -48,6 +46,8 @@ paths:
           $ref: "#/components/responses/InvalidCompanyId"
         "404":
           $ref: "#/components/responses/CompanyNotFound"
+    delete:
+      summary: Remove a company from the market.
   # Note on use of path parameters vs. query
   # query is used to filter, search, or modify request to resource
     # e.g. GET /companies?id=123 - search for companies with ID 123
@@ -57,10 +57,6 @@ paths:
     # resource modification with POST, PUT, PATCH should occur in request body
     post:
       summary: Buys shares from company by company ID
-      description: >
-        Each company is represented by a unique ID.
-        The resource allows for the purchase of shares from the specified company.
-        The quantity of shares to purchase is indicated in the request body.
       operationId: buyShares
       parameters:
         - name: companyId
@@ -85,8 +81,6 @@ paths:
   /companies/{companyId}/sell:
     post:
       summary: Sells shares of a company by ID
-      description: >
-        Allows clients to sell their shares in the specified company.
       operationId: sellShares
       parameters:
         - name: companyId

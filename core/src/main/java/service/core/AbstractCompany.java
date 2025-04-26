@@ -16,6 +16,9 @@ public abstract class AbstractCompany {
     }
 
     public AbstractCompany() {}
+    public int getId() {
+        return id;
+    }
     public void sellNumShares(int clientId, int numShares) {}
     public void reclaimNumShares(int clientId, int numShares) {}
     // method should involve random chance as to whether to increase / decrease share multiplier

@@ -1,52 +1,38 @@
 package service.market;
 
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Service;
+import service.core.AbstractCompany;
 
-import java.net.InetAddress;
-import java.net.UnknownHostException;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
-/** Market Service
- * Intermediary between clients and companies in the exchange market
- *
- * Features:
+/** MarketService
+ * Purpose:
+ * - Manage which companies are in the market
+ * - MarketController utilizes a MarketService to manage companies
  */
 
-// SOMETHING I NEED TO IMPLEMENT: how will market contact companies
-// should I have a separate market class that is composed of companies (e.g. add / remove company) and then have the controller as well
-// should I define endpoints to allow companies to register with the market service
-    // ^ seems counterintuitive because market service would be maintaining list of companies and that
-    // it not its role
-
-// define a default base endpoint for the class
-@RestController(value="/companies")
+// Service annotates classes that handle business logic
+// makes MarketService a bean for Spring to manage
+@Service
 public class MarketService {
-    /* Endpoints
-    - purchaseSharesFromCompany
-    - sellShares
-    - getSharePrices
-    - getCompanyInfo
-    - something to think about implementing: maintaining a trade history
-        - a trade also seems an intuitive response for purchasing / selling shares
-        - and a trade stub can be returned and added to the trade history
-     */
-    @Value("${server.port}")
-    private int serverPort;
+    private Map<Integer, AbstractCompany> companies;
 
-    @RequestMapping(
-            value="/"
-    )
+    public MarketService(Map<Integer, AbstractCompany> companies) {
+        this.companies = companies;
+    }
 
-    private String getHost () {
-        try {
-            InetAddress host = InetAddress.getLocalHost();
-            return "%s:%d".formatted(host.getHostAddress(),
-                    serverPort);
-        } catch (UnknownHostException unknownHostException) {
-            unknownHostException.printStackTrace();
-        }
+    public MarketService() {
+        this.companies = new ConcurrentHashMap<>();
+    }
 
-        return null;
+    public void addCompany(AbstractCompany company) {
+        int companyId = company.getId();
+        companies.putIfAbsent(companyId, company);
+    }
+
+    public void removeCompany(AbstractCompany company) {
+        int companyId = company.getId();
+        companies.remove(companyId);
     }
 }
