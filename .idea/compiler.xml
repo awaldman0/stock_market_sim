@@ -10,7 +10,8 @@
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
-      <module name="market" target="21" />
+      <module name="market" target="17" />
+      <module name="stock-market-rest" target="1.5" />
     </bytecodeTargetLevel>
   </component>
 </project>

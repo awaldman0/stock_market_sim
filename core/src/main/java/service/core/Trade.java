@@ -1,21 +1,33 @@
 package service.core;
 
-public class Trade {
-    private Client client;
+import java.io.Serializable;
+
+public class Trade implements Serializable {
+    private static int COUNTER = 3000;
+    private int id;
+    private int clientId;
+    private int companyId;
+    private String companyName;
     private double sharePrice;
     private int quantityPurchased;
-    private String companyName;
     // maybe private String purchaseTime;
 
-    public Trade(Client client, double sharePrice, int quantityPurchased, String companyName) {
-        this.client = client;
+    public Trade(int clientId, int companyId, String companyName, double sharePrice, int quantityPurchased) {
+        this.id = COUNTER++;
+        this.clientId = clientId;
+        this.companyId = companyId;
         this.sharePrice = sharePrice;
         this.quantityPurchased = quantityPurchased;
         this.companyName = companyName;
     }
-    public Trade () {}
+    public Trade () {
+        this.id = COUNTER++;
+    }
     // price of share
     // name of company purchased from
     // time of purchase
     // int shareQuantity
+    public int getId() {
+        return id;
+    }
 }
