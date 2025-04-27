@@ -1,7 +1,9 @@
 package service.controllers;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import service.core.AbstractCompany;
@@ -11,6 +13,7 @@ import service.market.MarketService;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.List;
+import java.util.Random;
 
 /** Market Service
  * Intermediary between clients and companies in the exchange market
@@ -34,8 +37,6 @@ import java.util.List;
 // define a default base endpoint for the class
 @RestController(value="/market")
 public class MarketController {
-
-
     private final MarketService market;
 
     // Spring will search for beans (objects managed by Spring) that match parameter(s)
@@ -54,17 +55,34 @@ public class MarketController {
     // path is empty string because request references base url /companies
     @GetMapping(path="/companies", produces="application/json")
     public ResponseEntity<List<AbstractCompany>> getAllCompanies() {
-
+        return ResponseEntity.
+                status(HttpStatus.OK)
+                .body(market.getCompanies());
     }
 
-    @PostMapping(path="/companies/{companyId}", consumes="application/json")
-    public ResponseEntity<AbstractCompany> addCompanyToMarket(@RequestBody AbstractCompany company) {
 
+    /**
+     *
+     * @param request - object containing data related to request
+     * @param company - company to add to market
+     * @return ResponseEntity containing resource and its location
+     */
+    @PostMapping(path="/companies/{companyId}", consumes="application/json")
+    public ResponseEntity<AbstractCompany> addCompanyToMarket(HttpServletRequest request, @RequestBody AbstractCompany company) {
+        market.addCompany(company);
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .header("Content-Location", request.getRequestURI())
+                .body(company);
     }
 
     @DeleteMapping(path="/companies/{companyId}")
-    public void removeCompanyFromMarket(@RequestBody AbstractCompany company) {
-
+    public ResponseEntity<Void> removeCompanyFromMarket(@RequestBody AbstractCompany company) {
+        market.removeCompany(company);
+        // delete request returns no content (204 status)
+        return ResponseEntity
+                .noContent()
+                .build();
     }
 
     @PostMapping(path="/companies/{companyId}/buy", consumes="application/json", produces="application/json")
@@ -79,7 +97,17 @@ public class MarketController {
 
     @GetMapping(path="/trades", produces="application/json")
     public ResponseEntity<List<Trade>> getTradeHistory(@RequestParam Integer companyId) {
+        // fetch trade history of all companies
+        if (companyId == null) {
+            return ResponseEntity
+                    .status(HttpStatus.OK)
+                    .body(market.getAllTrades());
+        }
 
+        // return trades for individual company
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(market.getTrades(companyId));
     }
 
     private String getHost () {

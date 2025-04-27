@@ -147,6 +147,9 @@ paths:
           in: query
           schema:
             type: integer
+            # param value defaults to null if client does not specify
+            default: null
+            nullable: true
           description: Company ID for specific company's trade history
       responses:
         "200":
