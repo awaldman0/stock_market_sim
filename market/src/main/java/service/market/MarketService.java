@@ -1,7 +1,7 @@
 package service.market;
 
 import org.springframework.stereotype.Service;
-import service.core.AbstractCompany;
+import service.core.Company;
 import service.core.Trade;
 
 import java.util.ArrayList;
@@ -19,10 +19,10 @@ import java.util.concurrent.ConcurrentHashMap;
 // makes MarketService a bean for Spring to manage
 @Service
 public class MarketService {
-    private Map<Integer, AbstractCompany> companies;
+    private Map<Integer, Company> companies;
     private Map<Integer, List<Trade>> trades;
 
-    public MarketService(Map<Integer, AbstractCompany> companies, Map<Integer, List<Trade>> trades) {
+    public MarketService(Map<Integer, Company> companies, Map<Integer, List<Trade>> trades) {
         this.companies = companies;
         this.trades = trades;
     }
@@ -32,21 +32,20 @@ public class MarketService {
         this.trades = new ConcurrentHashMap<>();
     }
 
-    public void addCompany(AbstractCompany company) {
+    public void addCompany(Company company) {
         int companyId = company.getId();
         companies.putIfAbsent(companyId, company);
     }
 
-    public void removeCompany(AbstractCompany company) {
-        int companyId = company.getId();
+    public void removeCompany(int companyId) {
         companies.remove(companyId);
     }
 
-    public List<AbstractCompany> getCompanies() {
+    public List<Company> getCompanies() {
         return new ArrayList<>(companies.values());
     }
 
-    public AbstractCompany getCompany(int companyId) {
+    public Company getCompany(int companyId) {
         return companies.get(companyId);
     }
 

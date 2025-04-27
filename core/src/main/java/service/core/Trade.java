@@ -1,6 +1,8 @@
 package service.core;
 
-public class Trade {
+import java.io.Serializable;
+
+public class Trade implements Serializable {
     private static int COUNTER = 3000;
     private int id;
     private int clientId;

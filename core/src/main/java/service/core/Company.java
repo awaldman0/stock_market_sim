@@ -1,6 +1,8 @@
 package service.core;
 
-public abstract class AbstractCompany {
+import java.io.Serializable;
+
+public abstract class Company implements Serializable {
     private static int COUNTER = 2000;
     private int id;
     private String name;
@@ -8,7 +10,7 @@ public abstract class AbstractCompany {
     private double shareMultiplier;
     private int numShares;
 
-    public AbstractCompany(String name, double sharePrice, double shareMultiplier, int numShares) {
+    public Company(String name, double sharePrice, double shareMultiplier, int numShares) {
         this.id = COUNTER++;
         this.name = name;
         this.sharePrice = sharePrice;
@@ -16,8 +18,11 @@ public abstract class AbstractCompany {
         this.numShares = numShares;
     }
 
-    public AbstractCompany() {
+    public Company() {
         this.id = COUNTER++;
+        this.sharePrice = 30.0;
+        this.shareMultiplier = 1.0;
+        this.numShares = 1000;
     }
     public int getId() {
         return id;

@@ -22,23 +22,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  /companies/{companyId}:
-    get:
-      summary: Retrieves a company by its unique ID.
-      operationId: getCompany
-      parameters: # list of parameters, must define each starting with -
-        - $ref: "#/components/parameters/CompanyId"
-      responses:
-        "200":
-          description: A company
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Company"
-        "400":
-          $ref: "#/components/responses/InvalidCompanyId"
-        "404":
-          $ref: "#/components/responses/CompanyNotFound"
     post:
       summary: Add a company to the market.
       operationId: addCompanyToMarket
@@ -68,6 +51,23 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /companies/{companyId}:
+    get:
+      summary: Retrieves a company by its unique ID.
+      operationId: getCompany
+      parameters: # list of parameters, must define each starting with -
+        - $ref: "#/components/parameters/CompanyId"
+      responses:
+        "200":
+          description: A company
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Company"
+        "400":
+          $ref: "#/components/responses/InvalidCompanyId"
+        "404":
+          $ref: "#/components/responses/CompanyNotFound"
     delete:
       summary: Remove a company from the market.
       operationId: removeCompanyFromMarket
