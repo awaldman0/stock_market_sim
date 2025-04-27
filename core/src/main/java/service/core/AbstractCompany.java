@@ -1,21 +1,24 @@
 package service.core;
 
 public abstract class AbstractCompany {
+    private static int COUNTER = 2000;
     private int id;
     private String name;
     private double sharePrice;
     private double shareMultiplier;
     private int numShares;
 
-    public AbstractCompany(int id, String name, double sharePrice, double shareMultiplier, int numShares) {
-        this.id = id;
+    public AbstractCompany(String name, double sharePrice, double shareMultiplier, int numShares) {
+        this.id = COUNTER++;
         this.name = name;
         this.sharePrice = sharePrice;
         this.shareMultiplier = shareMultiplier;
         this.numShares = numShares;
     }
 
-    public AbstractCompany() {}
+    public AbstractCompany() {
+        this.id = COUNTER++;
+    }
     public int getId() {
         return id;
     }

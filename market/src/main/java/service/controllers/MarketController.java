@@ -2,12 +2,15 @@ package service.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import service.core.AbstractCompany;
+import service.core.Trade;
 import service.market.MarketService;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
+import java.util.List;
 
 /** Market Service
  * Intermediary between clients and companies in the exchange market
@@ -29,7 +32,7 @@ import java.net.UnknownHostException;
 // it not its role
 
 // define a default base endpoint for the class
-@RestController(value="/companies")
+@RestController(value="/market")
 public class MarketController {
 
 
@@ -48,9 +51,36 @@ public class MarketController {
     @Value("${server.port}")
     private int serverPort;
 
-    @RequestMapping(
-            value="/"
-    )
+    // path is empty string because request references base url /companies
+    @GetMapping(path="/companies", produces="application/json")
+    public ResponseEntity<List<AbstractCompany>> getAllCompanies() {
+
+    }
+
+    @PostMapping(path="/companies/{companyId}", consumes="application/json")
+    public ResponseEntity<AbstractCompany> addCompanyToMarket(@RequestBody AbstractCompany company) {
+
+    }
+
+    @DeleteMapping(path="/companies/{companyId}")
+    public void removeCompanyFromMarket(@RequestBody AbstractCompany company) {
+
+    }
+
+    @PostMapping(path="/companies/{companyId}/buy", consumes="application/json", produces="application/json")
+    public ResponseEntity<Trade> buyCompanyShares (@RequestBody Integer quantity, @PathVariable Integer companyId) {
+
+    }
+
+    @PostMapping(path="/companies/{companyId}/sell", consumes="application/json", produces="application/json")
+    public ResponseEntity<Trade> sellCompanyShares (@RequestBody Integer quantity, @PathVariable Integer companyId) {
+
+    }
+
+    @GetMapping(path="/trades", produces="application/json")
+    public ResponseEntity<List<Trade>> getTradeHistory(@RequestParam Integer companyId) {
+
+    }
 
     private String getHost () {
         try {
