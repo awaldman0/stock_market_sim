@@ -8,5 +8,6 @@
     <modules>
         <module>core</module>
         <module>market</module>
+        <module>player</module>
     </modules>
 </project>
