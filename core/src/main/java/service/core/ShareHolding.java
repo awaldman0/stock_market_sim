@@ -1,6 +1,8 @@
 package service.core;
 
-public class ShareHolding {
+import java.io.Serializable;
+
+public class ShareHolding implements Serializable {
     private int companyId;
     private String companyName; // company
     private double value; // overall value value += (quantity * sharePrice)

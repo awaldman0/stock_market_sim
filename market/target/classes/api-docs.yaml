@@ -6,9 +6,7 @@ paths:
   /companies:
     get:
       summary: Retrieve all companies in market
-      description: >
-        Retrieves a list of all companies currently available in the market.
-      operationId: getCompanies
+      operationId: getAllCompanies
       responses:
         "200":
           description: A list of companies
@@ -24,19 +22,41 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+    post:
+      summary: Add a company to the market.
+      operationId: addCompanyToMarket
+      parameters:
+        - $ref: "#/components/parameters/CompanyId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Company"
+      responses:
+        "200":
+          description: Company added.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Company"
+          headers:
+            Content-Location:
+              description: Location of company.
+              schema:
+                type: string
+        "400":
+          description: Bad request. Companies are invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /companies/{companyId}:
     get:
       summary: Retrieves a company by its unique ID.
-      description: >
-        Retrieves details of a company identified by its unique ID.
       operationId: getCompany
       parameters: # list of parameters, must define each starting with -
-        - name: companyId
-          in: path # location of parameter - e.g. companyId located in url path
-          description: Company ID
-          required: true # path parameters always required
-          schema: # define structure of parameter
-            type: string
+        - $ref: "#/components/parameters/CompanyId"
       responses:
         "200":
           description: A company
@@ -48,6 +68,19 @@ paths:
           $ref: "#/components/responses/InvalidCompanyId"
         "404":
           $ref: "#/components/responses/CompanyNotFound"
+    delete:
+      summary: Remove a company from the market.
+      operationId: removeCompanyFromMarket
+      parameters:
+        - $ref: "#/components/parameters/CompanyId"
+      responses:
+        "204":
+          description: Company removed from market.
+        "400":
+          $ref: "#/components/responses/InvalidCompanyId"
+        "404":
+          $ref: "#/components/responses/CompanyNotFound"
+
   # Note on use of path parameters vs. query
   # query is used to filter, search, or modify request to resource
     # e.g. GET /companies?id=123 - search for companies with ID 123
@@ -57,18 +90,9 @@ paths:
     # resource modification with POST, PUT, PATCH should occur in request body
     post:
       summary: Buys shares from company by company ID
-      description: >
-        Each company is represented by a unique ID.
-        The resource allows for the purchase of shares from the specified company.
-        The quantity of shares to purchase is indicated in the request body.
-      operationId: buyShares
+      operationId: buyCompanyShares
       parameters:
-        - name: companyId
-          in: path
-          description: Company ID
-          required: true
-          schema:
-            type: string
+        - $ref: "#/components/parameters/CompanyId"
       requestBody:
         $ref: "#/components/requestBodies/TradeRequestBody"
       responses:
@@ -78,6 +102,11 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Trade"
+          headers:
+            Content-Location:
+              description: Location of trade.
+              schema:
+                type: string
         "400":
           $ref: "#/components/responses/InvalidCompanyId"
         "404":
@@ -85,16 +114,9 @@ paths:
   /companies/{companyId}/sell:
     post:
       summary: Sells shares of a company by ID
-      description: >
-        Allows clients to sell their shares in the specified company.
-      operationId: sellShares
+      operationId: sellCompanyShares
       parameters:
-        - name: companyId
-          in: path
-          description: Company ID
-          required: true
-          schema:
-            type: string
+        - $ref: "#/components/parameters/CompanyId"
       requestBody:
         $ref: "#/components/requestBodies/TradeRequestBody"
       responses:
@@ -104,6 +126,11 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Trade"
+          headers:
+            Content-Location:
+              description: Location of trade.
+              schema:
+                type: string
         "400":
           $ref: "#/components/responses/InvalidCompanyId"
         "404":
@@ -111,10 +138,45 @@ paths:
           # '#/' is a JSON pointer
           # '#' refers to current document and path follows
           $ref: "#/components/responses/CompanyNotFound"
+  /trades:
+    get:
+      summary: Get trade history of market
+      operationId: getTradeHistory
+      parameters:
+        - name: companyId
+          in: query
+          schema:
+            type: integer
+            # param value defaults to null if client does not specify
+            default: null
+            nullable: true
+          description: Company ID for specific company's trade history
+      responses:
+        "200":
+          description: Trade history for compan(y)/(ies)  on market
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Trade"
+        "400":
+          $ref: "#/components/responses/InvalidCompanyId"
+        "404":
+          $ref: "#/components/responses/CompanyNotFound"
 
 
 # Descriptions of common components
 components:
+  # defining common request parameters
+  parameters:
+    CompanyId:
+      name: companyId
+      in: path # location of parameter - e.g. companyId located in url path
+      schema: # define structure of parameter
+        type: int
+      description: Company ID
+      required: true # path parameters always required
   # define common HTTP response blocks
   responses:
     InvalidCompanyId:

@@ -1,21 +1,32 @@
 package service.core;
 
-public abstract class AbstractCompany {
+import java.io.Serializable;
+
+public abstract class Company implements Serializable {
+    private static int COUNTER = 2000;
     private int id;
     private String name;
     private double sharePrice;
     private double shareMultiplier;
     private int numShares;
 
-    public AbstractCompany(int id, String name, double sharePrice, double shareMultiplier, int numShares) {
-        this.id = id;
+    public Company(String name, double sharePrice, double shareMultiplier, int numShares) {
+        this.id = COUNTER++;
         this.name = name;
         this.sharePrice = sharePrice;
         this.shareMultiplier = shareMultiplier;
         this.numShares = numShares;
     }
 
-    public AbstractCompany() {}
+    public Company() {
+        this.id = COUNTER++;
+        this.sharePrice = 30.0;
+        this.shareMultiplier = 1.0;
+        this.numShares = 1000;
+    }
+    public int getId() {
+        return id;
+    }
     public void sellNumShares(int clientId, int numShares) {}
     public void reclaimNumShares(int clientId, int numShares) {}
     // method should involve random chance as to whether to increase / decrease share multiplier

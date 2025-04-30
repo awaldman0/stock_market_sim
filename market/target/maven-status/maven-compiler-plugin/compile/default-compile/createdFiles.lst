@@ -1,2 +1,10 @@
-service\Application.class
-service\market\MarketService.class
+service/market/exception/ApiError.class
+service/clients/CompanyClient.class
+service/market/exception/InvalidCompanyIdException.class
+service/market/handler/MarketExceptionHandler.class
+service/market/exception/ErrorCode.class
+service/market/exception/CompanyNotFoundException.class
+service/Application.class
+service/controllers/MarketController.class
+service/market/MarketService.class
+service/clients/BankClient.class
