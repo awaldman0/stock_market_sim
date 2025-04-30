@@ -1,7 +1,7 @@
-service/core/TradeDTO.class
-service/core/Company.class
-service/core/Trade.class
-service/core/Client.class
-service/core/CompanyDTO.class
-service/core/ShareHolding.class
-service/core/BankAccount.class
+service\core\BankAccount.class
+service\core\ShareHolding.class
+service\core\Company.class
+service\core\CompanyDTO.class
+service\core\TradeDTO.class
+service\core\Client.class
+service\core\Trade.class
