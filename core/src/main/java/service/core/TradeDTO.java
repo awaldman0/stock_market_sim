@@ -1,6 +1,7 @@
 package service.core;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 
 /** Data Transfer Object
  * - Encapsulates data of a Trade into an object
@@ -10,6 +11,13 @@ import java.io.Serializable;
  */
 
 // implementing serializable is not necessary for record classes (built-in) but doing so for clarity
-public record TradeDTO(Integer id, Integer clientId, Integer companyId,
+public record TradeDTO(Integer timestamp, Integer clientId, Integer companyId,
                        String companyName, Double sharePrice,
-                       Integer quantityPurchase) implements Serializable {}
+                       Integer quantityPurchase) implements Serializable {
+//    public static withTime(LocalDateTime timestamp) {
+//
+//    }
+//    public static withCompanyDetails(Integer companyId, ) {
+//
+//    }
+}

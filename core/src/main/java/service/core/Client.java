@@ -18,7 +18,7 @@ public class Client implements Serializable {
     }
 
     public Client() {
-        this.clientId = COUNTER++;
+        this.id = COUNTER++;
     }
 
     public int getClientId() {
@@ -33,8 +33,16 @@ public class Client implements Serializable {
         return bankAccount;
     }
 
+    public double getBalance() {
+        return bankAccount.getBalance();
+    }
+
     public List<ShareHolding> getPortfolio() {
         return portfolio;
+    }
+
+    public void addShareHolding(ShareHolding shareHolding) {
+        portfolio.add(shareHolding);
     }
 
     public void setBankAccount(BankAccount bankAccount) {

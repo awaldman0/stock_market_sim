@@ -18,5 +18,4 @@ public class CompanyClient {
     public CompanyClient(RestTemplateBuilder restTemplateBuilder) {
         this.restTemplate = restTemplateBuilder.build();
     }
-
 }

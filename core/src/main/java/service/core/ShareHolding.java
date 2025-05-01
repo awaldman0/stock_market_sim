@@ -50,14 +50,14 @@ public class ShareHolding {
         this.quantity += quantity;
     }
 
-    public void subtractValue(int value) {
+    public void subtractValue(double value) {
         if (value <= 0) {
             throw new IllegalArgumentException("Value must be positive");
         }
         this.value -= value;
     }
 
-    public void addValue(int value) {
+    public void addValue(double value) {
         if (value <= 0) {
             throw new IllegalArgumentException("Value must be positive");
         }

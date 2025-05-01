@@ -1,9 +1,11 @@
 package service.core;
 
 import java.io.Serializable;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class Trade implements Serializable {
-    private static int COUNTER = 3000;
+    private static int COUNTER = 2000;
     private int id;
     private int clientId;
     private int companyId;
