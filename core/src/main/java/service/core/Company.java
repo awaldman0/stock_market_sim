@@ -27,26 +27,34 @@ public abstract class Company implements Serializable {
     public int getId() {
         return id;
     }
-    public void sellNumShares(int clientId, int numShares) {}
-    public void reclaimNumShares(int clientId, int numShares) {}
-    // method should involve random chance as to whether to increase / decrease share multiplier
-    public void updateShareMultiplier() {}
-    // uses shareMultiplier and maybe more randomness to determine if share price should increase
-    public void updateSharePrice() {}
-    // name
-    // Share
-    // price
-    // name of share
-    // current share_price
-    // share multiplier
-    // share quantity
-    // public Company(name, sharePrice, numShares) {
-    //      name
-    //      sharePrice
-    //      numShares
-    // }
 
-    // when a share is purchased
-    // create a share object to represent the share in its current state
-    // decrement numShares
+    public int getNumShares() {
+        return numShares;
+    }
+
+    public double getSharePrice() {
+        return sharePrice;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void increaseShares(int numShares) {
+        if (numShares <= 0) {
+            throw new IllegalArgumentException("Number of shares must be greater than zero");
+        }
+        this.numShares += numShares;
+    }
+
+    public void decreaseShares(int numShares) {
+        if (numShares <= 0 || numShares > this.numShares) {
+            throw new IllegalArgumentException("Number of shares must be greater than zero and less than current number of shares");
+        }
+        this.numShares -= numShares;
+    }
+
+    // allow individual companies to implement
+    public void updateShareMultiplier() {}
+    public void updateSharePrice() {}
 }

@@ -20,14 +20,30 @@ public class Trade implements Serializable {
         this.quantityPurchased = quantityPurchased;
         this.companyName = companyName;
     }
-    public Trade () {
-        this.id = COUNTER++;
-    }
-    // price of share
-    // name of company purchased from
-    // time of purchase
-    // int shareQuantity
+
     public int getId() {
         return id;
     }
+
+    public int getClientId() {
+        return clientId;
+    }
+
+    public int getCompanyId() {
+        return companyId;
+    }
+
+    public String getCompanyName() {
+        return companyName;
+    }
+
+    public double getSharePrice() {
+        return sharePrice;
+    }
+
+    public int getQuantityPurchased() {
+        return quantityPurchased;
+    }
+
+    // only implemented getters under assumption that trades should not be modified once created
 }
