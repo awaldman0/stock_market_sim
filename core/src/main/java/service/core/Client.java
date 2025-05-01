@@ -5,14 +5,14 @@ import java.util.List;
 
 public class Client implements Serializable {
     private static int COUNTER = 0;
-    private int clientId;
-    private String clientName;
+    private int id;
+    private String name;
     private BankAccount bankAccount;
     private List<ShareHolding> portfolio;
 
-    public Client(int clientId, String clientName, BankAccount bankAccount, List<ShareHolding> portfolio) {
-        this.clientId = clientId;
-        this.clientName = clientName;
+    public Client(int id, String name, BankAccount bankAccount, List<ShareHolding> portfolio) {
+        this.id = id;
+        this.name = name;
         this.bankAccount = bankAccount;
         this.portfolio = portfolio;
     }
@@ -22,11 +22,11 @@ public class Client implements Serializable {
     }
 
     public int getClientId() {
-        return clientId;
+        return id;
     }
 
     public String getClientName() {
-        return clientName;
+        return name;
     }
 
     public BankAccount getBankAccount() {
@@ -38,6 +38,8 @@ public class Client implements Serializable {
     }
 
     public void setBankAccount(BankAccount bankAccount) {
-        this.bankAccount = bankAccount;
+        if (bankAccount != null) {
+            this.bankAccount = bankAccount;
+        }
     }
 }

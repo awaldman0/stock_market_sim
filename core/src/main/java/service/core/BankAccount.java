@@ -43,4 +43,10 @@ public class BankAccount implements Serializable {
         }
         this.balance -= amount;
     }
+
+    // if exceptions seem problematic maybe change to something like
+    /*
+    public void decreaseBalance(double amount) {
+        if (amount > 0 && amount <= this.balance) { this.balance -= amount; }
+     */
 }
