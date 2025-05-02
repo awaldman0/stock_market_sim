@@ -9,5 +9,6 @@
         <module>core</module>
         <module>market</module>
         <module>player</module>
+        <module>company</module>
     </modules>
 </project>
