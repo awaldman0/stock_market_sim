@@ -75,7 +75,7 @@ public class BankController {
     }
 
     //deposit funds into a bank account
-    @PostMapping(path="/accounts/{accountID/deposit}", produces="application/json")
+    @PostMapping(path="/accounts/{accountID}/deposit", produces="application/json")
     public ResponseEntity<Void> depositFunds(@PathVariable Integer accountID, @PathVariable Double amount) {
         BankAccount account = bankService.getAccount(accountID);
         if (account != null) {
@@ -90,7 +90,7 @@ public class BankController {
         }
     }
     //withdraw funds from a bank account
-    @PostMapping(path="/accounts/{accountID/withdraw}", produces="application/json")
+    @PostMapping(path="/accounts/{accountID}/withdraw", produces="application/json")
     public ResponseEntity<Void> withdrawFunds(@PathVariable Integer accountID, @PathVariable Double amount) {
         BankAccount account = bankService.getAccount(accountID);
         if (account != null) {

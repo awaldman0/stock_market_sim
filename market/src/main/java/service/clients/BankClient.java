@@ -21,4 +21,13 @@ public class BankClient {
     }
 
     // methods should handle requests to the bank service
+    public void withdrawFundsFromClient(int clientId, double amount) {
+        String url = "http://localhost:8081/bank/accounts/" + clientId + "/withdraw";
+        restTemplate.postForEntity(url, amount, String.class);
+    }
+
+    public void depositFundsToClient(int clientId, double amount) {
+        String url = "http://localhost:8081/bank/accounts/" + clientId + "/deposit";
+        restTemplate.postForEntity(url, amount, String.class);
+    }
 }

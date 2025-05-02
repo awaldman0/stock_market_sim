@@ -1,8 +1,11 @@
 package service.clients;
 
 import org.springframework.boot.web.client.RestTemplateBuilder;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
+import service.core.Company;
+import service.core.TradeResponse;
 
 /** Client class
  * Purpose: Abstract the details of making Http requests to an external service and encapsulate functionality into this object
@@ -17,5 +20,15 @@ public class CompanyClient {
 
     public CompanyClient(RestTemplateBuilder restTemplateBuilder) {
         this.restTemplate = restTemplateBuilder.build();
+    }
+
+    public TradeResponse sellShares(Company company, int quantity) {
+        String url = "http://localhost:8084/company/sell?quantity=" + quantity;
+        return restTemplate.postForObject(url, company, TradeResponse.class);
+    }
+
+    public TradeResponse reclaimShares(Company company, int quantity) {
+        String url = "http://localhost:8084/company/reclaim?quantity=" + quantity;
+        return restTemplate.postForObject(url, company, TradeResponse.class);
     }
 }

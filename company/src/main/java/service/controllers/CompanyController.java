@@ -2,21 +2,19 @@ package service.controllers;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import service.companies.CompanyA;
-import service.companies.CompanyB;
 import service.core.Company;
-import service.core.CompanyDTO;
-import service.core.TradeDTO;
-
-import java.util.HashMap;
-import java.util.Map;
+import service.core.Trade;
+import service.core.TradeResponse;
 
 @RestController
 public class CompanyController {
+    private final boolean TRADE_SUCCESS = true;
+    private final boolean TRADE_FAILURE = false;
+
     // by default spring uses empty constructor for controllers
     // with no dependencies here for clarity
     public CompanyController() {
@@ -29,13 +27,13 @@ public class CompanyController {
      * @return - CompanyDTO containing details of selling company
      */
     @PostMapping(path="/sell", consumes="application/json")
-    public ResponseEntity<CompanyDTO> sellShares(@RequestBody Company company, @RequestBody Integer quantity) {
+    public ResponseEntity<TradeResponse> sellShares(@RequestBody Company company, @RequestParam Integer quantity) {
+        double tradeValue = quantity * company.getSharePrice();
         company.decreaseShares(quantity);
-        // package this into a method in Company class potentially - toDTO
-        CompanyDTO companyData = new CompanyDTO(company.getId(), company.getName(), company.getSharePrice(), company.getNumShares());
+        TradeResponse tradeData = new TradeResponse(TRADE_SUCCESS, quantity, tradeValue);
         return ResponseEntity.
                 status(HttpStatus.OK)
-                .body(companyData);
+                .body(tradeData);
     }
 
     /**
@@ -45,12 +43,14 @@ public class CompanyController {
      * @return - CompanyDTO containing details of reclaiming company
      */
     @PostMapping(path="/reclaim", consumes="application/json")
-    public ResponseEntity<CompanyDTO> reclaimShares(@RequestBody Company company, @RequestBody Integer quantity) {
+    public ResponseEntity<TradeResponse> reclaimShares(@RequestBody Company company, @RequestParam Integer quantity) {
+        // calculate trade value before updating shares (potentially update share price)
+        double tradeValue = quantity * company.getSharePrice();
         company.increaseShares(quantity);
-        CompanyDTO companyData = new CompanyDTO(company.getId(), company.getName(), company.getSharePrice(), company.getNumShares());
+        TradeResponse tradeData = new TradeResponse(TRADE_SUCCESS, quantity, tradeValue);
         return ResponseEntity.
                 status(HttpStatus.OK)
-                .body(companyData);
+                .body(tradeData);
     }
 
 }

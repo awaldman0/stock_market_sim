@@ -61,7 +61,6 @@ public class MarketController {
                 .body("Hello World");
     }
 
-    // path is empty string because request references base url /companies
     @GetMapping(path="/companies", produces="application/json")
     public ResponseEntity<List<Company>> getAllCompanies() {
         return ResponseEntity.
@@ -112,13 +111,15 @@ public class MarketController {
         }
 
         // withdraw funds from player
-        bankClient.withdrawFromClient(clientId, tradeValue);
+        bankClient.withdrawFundsFromClient(clientId, tradeValue);
 
         // maybe find something else to return because market already knows data about company
         // does not need more information on company
         // - thinking something like a sellResponse (reclaimResponse for other controller)
-        ResponseEntity<CompanyDTO> companyData = companyClient.sellShares(company, quantity);
-        // if sellResponse.status = Success ...
+        TradeResponse sellRes = companyClient.sellShares(company, quantity);
+        if (!sellRes.status()) {
+            throw new Exception("Unable to execute trade request");
+        }
 
         // create trade
         Trade trade = new Trade(
@@ -132,13 +133,7 @@ public class MarketController {
         // update player's shareHoldings
         ShareHolding holding = client.getShareHolding(companyId);
         // create new share holding if necessary
-        if (holding == null) {
-            holding = new ShareHolding(companyId, company.getName(), tradeValue, quantity);
-            client.addShareHolding(holding);
-        } else {
-            holding.addQuantity(quantity);
-            holding.addValue(tradeValue);
-        }
+        client.addShareHolding(holding);
 
         return ResponseEntity.
                 status(HttpStatus.OK).
@@ -146,7 +141,7 @@ public class MarketController {
     }
 
     @PostMapping(path="/companies/{companyId}/sell", consumes="application/json", produces="application/json")
-    public ResponseEntity<Trade> sellCompanyShares (@RequestBody Integer clientId, @RequestBody Integer quantity, @PathVariable Integer companyId) {
+    public ResponseEntity<Trade> sellCompanyShares (@RequestBody Integer clientId, @RequestBody Integer quantity, @PathVariable Integer companyId) throws Exception {
         Company company = market.getCompany(companyId);
         if (company == null) {
             throw new CompanyNotFoundException("Company with specified ID not found.");
@@ -159,13 +154,15 @@ public class MarketController {
 
         // update player's balance to reflect sale of shares
         double tradeValue = company.getSharePrice() * quantity;
-        bankClient.depositToClient(clientId, tradeValue);
+        bankClient.depositFundsToClient(clientId, tradeValue);
 
         // maybe find something else to return because market already knows data about company
         // does not need more information on company
         // - thinking something like a reclaimResponse
-        ResponseEntity<CompanyDTO> companyData = companyClient.reclaimShares(company, quantity);
-        // if reclaimResponse.status = Success ...
+        TradeResponse reclaimRes = companyClient.reclaimShares(company, quantity);
+        if (!reclaimRes.status()) {
+            throw new Exception("Unable to execute trade");
+        }
 
         // create trade
         Trade trade = new Trade(

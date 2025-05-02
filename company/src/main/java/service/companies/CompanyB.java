@@ -4,7 +4,7 @@ import service.core.Company;
 
 public class CompanyB extends Company {
     private static final double SHARE_MULTIPLIER = 1.5;
-    private static final int MULTIPLIER_ODDS = 100;
+    private static final int MULTIPLIER_ODDS = 25;
     private String name;
     private int id;
     private double sharePrice;

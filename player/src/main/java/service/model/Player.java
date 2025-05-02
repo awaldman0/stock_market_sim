@@ -34,8 +34,8 @@ public class Player extends Client implements Serializable {
         for (ShareHolding existing : getPortfolio()) {
             if (existing.getCompanyId() == shareHolding.getCompanyId()) {
                 // Update existing holding
-                existing.setQuantity(existing.getQuantity() + shareHolding.getQuantity());
-                existing.setValue(existing.getValue() + shareHolding.getValue());
+                existing.addQuantity(shareHolding.getQuantity());
+                existing.addValue(shareHolding.getValue());
                 updateTotalAssets();
                 return;
             }
@@ -54,11 +54,11 @@ public class Player extends Client implements Serializable {
         for (ShareHolding holding : getPortfolio()) {
             if (holding.getCompanyId() == companyId) {
                 if (holding.getQuantity() >= quantity) {
-                    holding.setQuantity(holding.getQuantity() - quantity);
                     // Recalculate the value based on remaining quantity
-                    double pricePerShare = holding.getQuantity() > 0 ? 
-                        holding.getValue() / holding.getQuantity() : 0;
-                    holding.setValue(holding.getQuantity() * pricePerShare);
+                    double pricePerShare = holding.getQuantity() > 0 ?
+                            holding.getValue() / holding.getQuantity() : 0;
+                    holding.subtractQuantity(quantity);
+                    holding.subtractValue(quantity * pricePerShare);
                     
                     // Remove holding if quantity becomes zero
                     if (holding.getQuantity() <= 0) {
