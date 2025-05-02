@@ -1,4 +1,4 @@
-package service.core;
+package service.utils;
 
 import java.io.Serializable;
 

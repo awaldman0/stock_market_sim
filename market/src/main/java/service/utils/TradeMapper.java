@@ -1,8 +1,7 @@
-package service.mapper;
+package service.utils;
 
 import org.springframework.stereotype.Component;
 import service.core.Trade;
-import service.core.TradeDTO;
 
 @Component
 public class TradeMapper {
@@ -17,6 +16,8 @@ public class TradeMapper {
                 trade.getQuantityPurchased()
         );
     }
+
+    // public List<TradeDTO> toTradeDTOs ...
 
     public Trade toTrade(TradeDTO tradeDTO) {
         return new Trade(

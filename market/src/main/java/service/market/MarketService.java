@@ -20,7 +20,7 @@ import java.util.concurrent.ConcurrentHashMap;
 @Service
 public class MarketService {
     private Map<Integer, Company> companies;
-    private Map<Integer, List<Trade>> trades;
+    private Map<Integer, Trade> trades;
 
     public MarketService(Map<Integer, Company> companies, Map<Integer, List<Trade>> trades) {
         this.companies = companies;
@@ -50,20 +50,19 @@ public class MarketService {
     }
 
     public void addTrade(Trade trade) {
-        // computeIfAbsent returns the list if it exists already, otherwise creates new
-        trades.computeIfAbsent(trade.getId(), k -> new ArrayList<>()).add(trade);
+        trades.put(trade.getId(), trade);
     }
 
-    public List<Trade> getTrades(Integer tradeId) {
+    public Trade getTrade(Integer tradeId) {
         return trades.get(tradeId);
     }
 
-    public List<Trade> getAllTrades() {
-        List<Trade> allTrades = new ArrayList<>();
-        for (List<Trade> tradeList : trades.values()) {
-            allTrades.addAll(tradeList);
-        }
+    public List<Trade> getTradesByCompany(int companyId) {
+        List<Trade> companyTrades = trades.values().stream().filter(trade -> trade.getCompanyId() == companyId).toList();
+        return companyTrades;
+    }
 
-        return allTrades;
+    public List<Trade> getAllTrades() {
+        return new ArrayList<>(trades.values());
     }
 }

@@ -1,11 +1,10 @@
 package service.clients;
 
 import org.springframework.boot.web.client.RestTemplateBuilder;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import service.core.Company;
-import service.core.TradeResponse;
+import service.utils.TradeResponse;
 
 /** Client class
  * Purpose: Abstract the details of making Http requests to an external service and encapsulate functionality into this object

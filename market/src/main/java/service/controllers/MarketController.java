@@ -10,9 +10,12 @@ import service.clients.BankClient;
 import service.clients.CompanyClient;
 import service.clients.PlayerClient;
 import service.core.*;
-import service.mapper.TradeMapper;
+import service.utils.TradeDTO;
+import service.utils.TradeMapper;
 import service.market.MarketService;
 import service.market.exception.CompanyNotFoundException;
+import service.utils.TradeRequest;
+import service.utils.TradeResponse;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
@@ -28,7 +31,7 @@ import java.util.List;
  * - DELETE /companies/{companyId} - remove a company from the market
  * - POST /companies/{companyId}/buy - buy shares from a specific company
  * - POST /companies/{companyId}/sell - sell company shares
- *
+ * - GET /trades?companyId= - get all trades / trades related to specific company
  */
 
 // define a default base endpoint for the class
@@ -164,9 +167,6 @@ public class MarketController {
         double tradeValue = company.getSharePrice() * quantity;
         bankClient.depositFundsToClient(clientId, tradeValue);
 
-        // maybe find something else to return because market already knows data about company
-        // does not need more information on company
-        // - thinking something like a reclaimResponse
         TradeResponse reclaimRes = companyClient.reclaimShares(company, quantity);
         if (!reclaimRes.status()) {
             throw new Exception("Unable to execute trade");
@@ -193,18 +193,23 @@ public class MarketController {
     }
 
     @GetMapping(path="/trades", produces="application/json")
-    public ResponseEntity<List<Trade>> getTradeHistory(@RequestParam Integer companyId) {
+    public ResponseEntity<List<TradeDTO>> getTradeHistory(@RequestParam Integer companyId) {
         // fetch trade history of all companies
         if (companyId == null) {
+            List<TradeDTO> convertedTrades = market.getAllTrades().stream().map(tradeMapper::toTradeDTO).toList();
+
             return ResponseEntity
                     .status(HttpStatus.OK)
-                    .body(market.getAllTrades());
+                    .body(convertedTrades);
         }
 
         // return trades for individual company
+        List<Trade> tradesByCompany = market.getTradesByCompany(companyId);
+        List<TradeDTO> convertedTrades = tradesByCompany.stream().map(tradeMapper::toTradeDTO).toList();
+
         return ResponseEntity
                 .status(HttpStatus.OK)
-                .body(market.getTrades(companyId));
+                .body(convertedTrades);
     }
 
     private String getHost () {
