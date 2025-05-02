@@ -8,12 +8,8 @@ import org.springframework.web.bind.annotation.*;
 
 import service.clients.BankServiceClient;
 import service.clients.MarketServiceClient;
-import service.core.BankAccount;
-import service.core.Company;
-import service.model.Player;
+import service.core.*;
 import service.services.PlayerService;
-import service.core.ShareHolding;
-import service.core.Trade;
 
 import java.util.List;
 import java.util.Map;
@@ -61,7 +57,7 @@ public class PlayerController {
      * Get all players
      */
     @GetMapping(path="/players", produces="application/json")
-    public ResponseEntity<List<Player>> getAllPlayers() {
+    public ResponseEntity<List<Client>> getAllPlayers() {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(playerService.getAllPlayers());
@@ -71,7 +67,7 @@ public class PlayerController {
      * Get a specific player by ID
      */
     @GetMapping(path="/players/{playerId}", produces="application/json")
-    public ResponseEntity<Player> getPlayer(@PathVariable Integer playerId) {
+    public ResponseEntity<Client> getPlayer(@PathVariable Integer playerId) {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(playerService.getPlayer(playerId));
@@ -81,7 +77,7 @@ public class PlayerController {
      * Register a new player
      */
     @PostMapping(path="/players", consumes="application/json", produces="application/json")
-    public ResponseEntity<Player> registerPlayer(HttpServletRequest request, 
+    public ResponseEntity<Client> registerPlayer(HttpServletRequest request,
                                                 @RequestBody Map<String, Object> registrationData) {
         String name = (String) registrationData.get("name");
         double initialFunds = registrationData.containsKey("initialFunds") ? 
@@ -94,7 +90,7 @@ public class PlayerController {
         int playerId = (int) (System.currentTimeMillis() % 100000);
         
         // Create and register the player
-        Player player = new Player(playerId, name, account);
+        Client player = new Client(playerId, name, account);
         playerService.registerPlayer(player);
         
         return ResponseEntity
@@ -107,8 +103,8 @@ public class PlayerController {
      * Update player information
      */
     @PutMapping(path="/players/{playerId}", consumes="application/json", produces="application/json")
-    public ResponseEntity<Player> updatePlayer(@PathVariable Integer playerId, 
-                                              @RequestBody Player updatedPlayer) {
+    public ResponseEntity<Client> updatePlayer(@PathVariable Integer playerId,
+                                              @RequestBody Client updatedPlayer) {
         // Ensure the path parameter matches the player ID in the request body
         updatedPlayer.setId(playerId);
         
@@ -134,7 +130,7 @@ public class PlayerController {
      */
     @GetMapping(path="/players/{playerId}/portfolio", produces="application/json")
     public ResponseEntity<List<ShareHolding>> getPlayerPortfolio(@PathVariable Integer playerId) {
-        Player player = playerService.getPlayer(playerId);
+        Client player = playerService.getPlayer(playerId);
         
         return ResponseEntity
                 .status(HttpStatus.OK)
@@ -161,7 +157,7 @@ public class PlayerController {
      */
     @GetMapping(path="/players/{playerId}/assets", produces="application/json")
     public ResponseEntity<Map<String, Object>> getPlayerAssets(@PathVariable Integer playerId) {
-        Player player = playerService.getPlayer(playerId);
+        Client player = playerService.getPlayer(playerId);
         double bankBalance = player.getBankAccount().getBalance();
         double portfolioValue = playerService.getPlayerPortfolioValue(playerId);
         double totalAssets = playerService.getPlayerTotalAssets(playerId);
@@ -191,7 +187,7 @@ public class PlayerController {
         double totalCost = sharePrice * quantity;
         
         // Get player and check bank balance
-        Player player = playerService.getPlayer(playerId);
+        Client player = playerService.getPlayer(playerId);
         double bankBalance = player.getBankAccount().getBalance();
         
         if (bankBalance < totalCost) {
@@ -247,7 +243,7 @@ public class PlayerController {
         double totalValue = sharePrice * quantity;
         
         // Get player and check share holdings
-        Player player = playerService.getPlayer(playerId);
+        Client player = playerService.getPlayer(playerId);
         int availableShares = player.getShareQuantity(companyId);
         
         if (availableShares < quantity) {

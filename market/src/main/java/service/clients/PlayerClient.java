@@ -13,9 +13,9 @@ public class PlayerClient {
         this.restTemplate = restTemplateBuilder.build();
     }
 
-//    public Player getPlayer(int id) {
-//
-//    }
-
+    public Client getPlayer(int id) {
+        String url = "http://localhost:8083/players/" + id;
+        return restTemplate.getForObject(url, Client.class);
+    }
 
 }

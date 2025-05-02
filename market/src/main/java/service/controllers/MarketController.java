@@ -10,6 +10,7 @@ import service.clients.BankClient;
 import service.clients.CompanyClient;
 import service.clients.PlayerClient;
 import service.core.*;
+import service.mapper.TradeMapper;
 import service.market.MarketService;
 import service.market.exception.CompanyNotFoundException;
 
@@ -38,17 +39,20 @@ public class MarketController {
     private final BankClient bankClient;
     private final CompanyClient companyClient;
     private final PlayerClient playerClient;
+    private final TradeMapper tradeMapper;
+    private final String basePath = "http://localhost:" + getHost() + "/market";
     // Spring will search for beans (objects managed by Spring) that match parameter(s)
         // beans are created with annotations like @Service, @RestController, etc.
         // the parameters are what the MarketController DEPENDS ON
     // and will create and inject them when class is instantiated
     // removes the need for news on behalf of programmer
     @Autowired
-    public MarketController(MarketService market, BankClient bankClient, CompanyClient companyClient, PlayerClient playerClient) {
+    public MarketController(MarketService market, BankClient bankClient, CompanyClient companyClient, PlayerClient playerClient, TradeMapper tradeMapper) {
         this.market = market;
         this.bankClient = bankClient;
         this.companyClient = companyClient;
         this.playerClient = playerClient;
+        this.tradeMapper = tradeMapper;
     }
 
     @Value("${server.port}")
@@ -93,13 +97,16 @@ public class MarketController {
     }
 
     @PostMapping(path="/companies/{companyId}/buy", consumes="application/json", produces="application/json")
-    public ResponseEntity<Trade> buyCompanyShares (@RequestBody Integer clientId, @RequestBody Integer quantity, @PathVariable Integer companyId) throws Exception {
+    public ResponseEntity<TradeDTO> buyCompanyShares (@RequestBody TradeRequest tradeRequest, @PathVariable Integer companyId) throws Exception {
+        int clientId = tradeRequest.clientId();
+        int quantity = tradeRequest.quantity();
+
         Company company = market.getCompany(companyId);
         if (company == null) {
             throw new CompanyNotFoundException("Company with specified ID not found.");
         }
 
-        Player client = playerClient.getPlayer(clientId);
+        Client client = playerClient.getPlayer(clientId);
         if (client == null) {
             throw new Exception("Player with specified ID not found.");
         }
@@ -109,13 +116,9 @@ public class MarketController {
         if (playerBalance < tradeValue) {
             throw new Exception("Unable to execute trade request");
         }
-
         // withdraw funds from player
         bankClient.withdrawFundsFromClient(clientId, tradeValue);
 
-        // maybe find something else to return because market already knows data about company
-        // does not need more information on company
-        // - thinking something like a sellResponse (reclaimResponse for other controller)
         TradeResponse sellRes = companyClient.sellShares(company, quantity);
         if (!sellRes.status()) {
             throw new Exception("Unable to execute trade request");
@@ -131,23 +134,28 @@ public class MarketController {
         // add to market history
         market.addTrade(trade);
         // update player's shareHoldings
-        ShareHolding holding = client.getShareHolding(companyId);
-        // create new share holding if necessary
+        ShareHolding holding = new ShareHolding(companyId, company.getName(), tradeValue, quantity);
         client.addShareHolding(holding);
 
+        String tradeLocation = basePath + "/trades?companyId=" + companyId;
         return ResponseEntity.
                 status(HttpStatus.OK).
-                body(trade);
+                header("Content-Location", tradeLocation).
+                body(tradeMapper.toTradeDTO(trade));
     }
 
     @PostMapping(path="/companies/{companyId}/sell", consumes="application/json", produces="application/json")
-    public ResponseEntity<Trade> sellCompanyShares (@RequestBody Integer clientId, @RequestBody Integer quantity, @PathVariable Integer companyId) throws Exception {
+    public ResponseEntity<TradeDTO> sellCompanyShares (@RequestBody TradeRequest tradeRequest, @PathVariable Integer companyId) throws Exception {
+        int clientId = tradeRequest.clientId();
+        int quantity = tradeRequest.quantity();
+
         Company company = market.getCompany(companyId);
         if (company == null) {
             throw new CompanyNotFoundException("Company with specified ID not found.");
         }
 
-        Player client = playerClient.getPlayer(clientId);
+
+        Client client = playerClient.getPlayer(clientId);
         if (client == null) {
             throw new Exception("Player with specified ID not found.");
         }
@@ -175,13 +183,13 @@ public class MarketController {
         market.addTrade(trade);
 
         // update player's share holdings
-        ShareHolding holding = client.getHolding(companyId);
-        holding.subtractQuantity(quantity);
-        holding.subtractValue(tradeValue);
+        client.removeShares(companyId, quantity);
 
+        String tradeLocation = basePath + "/trades?companyId=" + companyId;
         return ResponseEntity.
                 status(HttpStatus.OK).
-                body(trade);
+                header("Content-Location", tradeLocation).
+                body(tradeMapper.toTradeDTO(trade));
     }
 
     @GetMapping(path="/trades", produces="application/json")
