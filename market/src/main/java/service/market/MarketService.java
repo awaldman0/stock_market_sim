@@ -3,6 +3,7 @@ package service.market;
 import org.springframework.stereotype.Service;
 import service.core.Company;
 import service.core.Trade;
+import service.market.exception.CompanyNotFoundException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +23,7 @@ public class MarketService {
     private Map<Integer, Company> companies;
     private Map<Integer, Trade> trades;
 
-    public MarketService(Map<Integer, Company> companies, Map<Integer, List<Trade>> trades) {
+    public MarketService(Map<Integer, Company> companies, Map<Integer, Trade> trades) {
         this.companies = companies;
         this.trades = trades;
     }
@@ -37,7 +38,14 @@ public class MarketService {
         companies.putIfAbsent(companyId, company);
     }
 
+    public boolean hasCompany(Company company) {
+        return companies.containsKey(company.getId());
+    }
+
     public void removeCompany(int companyId) {
+        if (!companies.containsKey(companyId)) {
+            throw new CompanyNotFoundException("Company with specified ID not found");
+        }
         companies.remove(companyId);
     }
 

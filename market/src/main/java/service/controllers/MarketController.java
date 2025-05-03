@@ -10,12 +10,10 @@ import service.clients.BankClient;
 import service.clients.CompanyClient;
 import service.clients.PlayerClient;
 import service.core.*;
-import service.utils.TradeDTO;
-import service.utils.TradeMapper;
+import service.utils.*;
 import service.market.MarketService;
 import service.market.exception.CompanyNotFoundException;
-import service.utils.TradeRequest;
-import service.utils.TradeResponse;
+import service.core.TradeResponse;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
@@ -42,6 +40,7 @@ public class MarketController {
     private final BankClient bankClient;
     private final CompanyClient companyClient;
     private final PlayerClient playerClient;
+    private final CompanyMapper companyMapper;
     private final TradeMapper tradeMapper;
     private final String basePath = "http://localhost:" + getHost() + "/market";
     // Spring will search for beans (objects managed by Spring) that match parameter(s)
@@ -50,12 +49,13 @@ public class MarketController {
     // and will create and inject them when class is instantiated
     // removes the need for news on behalf of programmer
     @Autowired
-    public MarketController(MarketService market, BankClient bankClient, CompanyClient companyClient, PlayerClient playerClient, TradeMapper tradeMapper) {
+    public MarketController(MarketService market, BankClient bankClient, CompanyClient companyClient, PlayerClient playerClient, TradeMapper tradeMapper, CompanyMapper companyMapper) {
         this.market = market;
         this.bankClient = bankClient;
         this.companyClient = companyClient;
         this.playerClient = playerClient;
         this.tradeMapper = tradeMapper;
+        this.companyMapper = companyMapper;
     }
 
     @Value("${server.port}")
@@ -82,12 +82,16 @@ public class MarketController {
      * @return ResponseEntity containing resource and its location
      */
     @PostMapping(path="/companies", consumes="application/json")
-    public ResponseEntity<Company> addCompanyToMarket(HttpServletRequest request, @RequestBody Company company) {
-        market.addCompany(company);
+    public ResponseEntity<CompanyDTO> addCompanyToMarket(HttpServletRequest request, @RequestBody Company company) {
+        if (!market.hasCompany(company)) {
+            market.addCompany(company);
+        }
+
+        CompanyDTO companyData = companyMapper.toDTO(company);
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .header("Content-Location", request.getRequestURI())
-                .body(company);
+                .body(companyData);
     }
 
     @DeleteMapping(path="/companies/{companyId}")
@@ -156,7 +160,6 @@ public class MarketController {
         if (company == null) {
             throw new CompanyNotFoundException("Company with specified ID not found.");
         }
-
 
         Client client = playerClient.getPlayer(clientId);
         if (client == null) {
