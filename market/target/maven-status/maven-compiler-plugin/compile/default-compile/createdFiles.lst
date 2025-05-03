@@ -1,5 +1,6 @@
 service/utils/TradeRequest.class
-service/utils/TradeResponse.class
 service/utils/TradeDTO.class
 service/clients/PlayerClient.class
 service/utils/TradeMapper.class
+service/utils/CompanyMapper.class
+service/utils/CompanyDTO.class

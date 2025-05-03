@@ -9,7 +9,8 @@
 /Users/ethanepperson/Desktop/spring2025/distributed/project/ea-distributed/market/src/main/java/service/market/exception/ErrorCode.java
 /Users/ethanepperson/Desktop/spring2025/distributed/project/ea-distributed/market/src/main/java/service/market/exception/InvalidCompanyIdException.java
 /Users/ethanepperson/Desktop/spring2025/distributed/project/ea-distributed/market/src/main/java/service/market/handler/MarketExceptionHandler.java
+/Users/ethanepperson/Desktop/spring2025/distributed/project/ea-distributed/market/src/main/java/service/utils/CompanyDTO.java
+/Users/ethanepperson/Desktop/spring2025/distributed/project/ea-distributed/market/src/main/java/service/utils/CompanyMapper.java
 /Users/ethanepperson/Desktop/spring2025/distributed/project/ea-distributed/market/src/main/java/service/utils/TradeDTO.java
 /Users/ethanepperson/Desktop/spring2025/distributed/project/ea-distributed/market/src/main/java/service/utils/TradeMapper.java
 /Users/ethanepperson/Desktop/spring2025/distributed/project/ea-distributed/market/src/main/java/service/utils/TradeRequest.java
-/Users/ethanepperson/Desktop/spring2025/distributed/project/ea-distributed/market/src/main/java/service/utils/TradeResponse.java

@@ -5,9 +5,6 @@ import java.util.Random;
 
 public class Company implements Serializable {
     private static int COUNTER = 2000;
-    private final double INTEREST = 0.05;
-    private final int INTEREST_ODDS = 100;
-    private static final Random random = new Random();
     private int id;
     private String name;
     private double sharePrice;
@@ -59,14 +56,11 @@ public class Company implements Serializable {
     }
 
     public void updateSharePrice() {
+        // unable to update share price
+        if (numShares <= 0) {
+            return;
+        }
         double demand = (double) INITIAL_SHARES / this.numShares;
         this.sharePrice *= demand;
-
-        // sharePrice multiplies by its demand
-        // come back to this
-//        int randomNum = random.nextInt(INTEREST_ODDS);
-//        if (randomNum % INTEREST_ODDS == 0) {
-//            this.sharePrice += this.sharePrice * demand;
-//        }
     }
 }

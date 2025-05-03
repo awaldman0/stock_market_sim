@@ -1,5 +1,6 @@
 service/core/Trade.class
 service/core/Client.class
 service/core/ShareHolding.class
+service/core/TradeResponse.class
 service/core/Company.class
 service/core/BankAccount.class

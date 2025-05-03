@@ -196,7 +196,7 @@ public class MarketController {
     }
 
     @GetMapping(path="/trades", produces="application/json")
-    public ResponseEntity<List<TradeDTO>> getTradeHistory(@RequestParam Integer companyId) {
+    public ResponseEntity<List<TradeDTO>> getTradeHistory(@RequestParam(required = false) Integer companyId) {
         // fetch trade history of all companies
         if (companyId == null) {
             List<TradeDTO> convertedTrades = market.getAllTrades().stream().map(tradeMapper::toTradeDTO).toList();
