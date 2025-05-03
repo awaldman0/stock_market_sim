@@ -20,7 +20,7 @@ public class BankService {
     public void depositFunds(int clientId, double amount) {
         BankAccount account = clientIdToAccounts.get(clientId);
         if (account != null) {
-            account.balance += amount;
+            account.increaseBalance(amount);
         } else {
             throw new IllegalArgumentException("Account not found");
         }
@@ -28,9 +28,9 @@ public class BankService {
 
     public void withdrawFunds(int clientId, double amount) {
         BankAccount account = clientIdToAccounts.get(clientId);
-        if (account != null && account.balance >= amount) {
-            account.balance -= amount;
-        } else if (account != null && account.balance < amount){
+        if (account != null && account.getBalance() >= amount) {
+            account.decreaseBalance(amount);
+        } else if (account != null && account.getBalance() < amount){
             throw new IllegalArgumentException("Request denied due to insufficient funds");
         } else {
             throw new IllegalArgumentException("Account not found");
@@ -40,7 +40,7 @@ public class BankService {
     public double getBalance(int clientId) {
         BankAccount account = clientIdToAccounts.get(clientId);
         if (account != null) {
-            return account.balance;
+            return account.getBalance();
         } else {
             throw new IllegalArgumentException("Account not found");
         }
@@ -49,7 +49,7 @@ public class BankService {
     public void updateInterest() {
         // update the interest on all accounts
         for (BankAccount account : clientIdToAccounts.values()) {
-            account.balance += account.balance * interestRate;
+            account.increaseBalance((account.getBalance() * (1 + interestRate)) - account.getBalance());
         }
     }
 

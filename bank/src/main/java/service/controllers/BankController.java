@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import service.bank.BankService;
@@ -44,7 +45,7 @@ public class BankController {
 
     //create a new bank account
     @PostMapping(path="/accounts", consumes="application/json", produces="application/json")
-    public ResponseEntity<BankAccount> createAccount(@PathVariable Integer playerId, @PathVariable String accountName, @PathVariable Double initialFunds) {
+    public ResponseEntity<BankAccount> createAccount(@RequestBody Integer playerId, @RequestBody String accountName, @RequestBody Double initialFunds) {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(bankService.createAccount(playerId, accountName, 0));
@@ -76,7 +77,7 @@ public class BankController {
 
     //deposit funds into a bank account
     @PostMapping(path="/accounts/{accountID}/deposit", produces="application/json")
-    public ResponseEntity<Void> depositFunds(@PathVariable Integer accountID, @PathVariable Double amount) {
+    public ResponseEntity<Void> depositFunds(@PathVariable Integer accountID, @RequestBody Double amount) {
         BankAccount account = bankService.getAccount(accountID);
         if (account != null) {
             bankService.depositFunds(accountID, amount);
@@ -91,7 +92,7 @@ public class BankController {
     }
     //withdraw funds from a bank account
     @PostMapping(path="/accounts/{accountID}/withdraw", produces="application/json")
-    public ResponseEntity<Void> withdrawFunds(@PathVariable Integer accountID, @PathVariable Double amount) {
+    public ResponseEntity<Void> withdrawFunds(@PathVariable Integer accountID, @RequestBody Double amount) {
         BankAccount account = bankService.getAccount(accountID);
         if (account != null) {
             try {
@@ -117,7 +118,7 @@ public class BankController {
         if (account != null) {
             return ResponseEntity
                     .status(HttpStatus.OK)
-                    .body(account.balance);
+                    .body(account.getBalance());
         } else {
             return ResponseEntity
                     .status(HttpStatus.NOT_FOUND)
