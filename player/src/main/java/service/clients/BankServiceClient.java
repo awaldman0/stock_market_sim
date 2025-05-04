@@ -5,6 +5,8 @@ import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
 
 import service.core.BankAccount;
@@ -31,15 +33,14 @@ public class BankServiceClient {
      */
     public BankAccount createAccount(int clientId, String accountName, double initialFunds) {
         String url = bankServiceUrl + "/accounts";
-        
-        // Create request payload
-        BankAccount account = new BankAccount();
-        // The BankService will handle setting the account number/id
-        account.setName(accountName);
-        account.setBalance(initialFunds);
-        
+
+        MultiValueMap<Object, Object> requestBody = new LinkedMultiValueMap<Object, Object>();
+        requestBody.add("clientId", clientId);
+        requestBody.add("accountName", accountName);
+        requestBody.add("initialFunds", initialFunds);
+
         ResponseEntity<BankAccount> response = restTemplate.postForEntity(
-            url, account, BankAccount.class);
+            url, requestBody, BankAccount.class);
         
         if (response.getStatusCode() == HttpStatus.CREATED || 
             response.getStatusCode() == HttpStatus.OK) {

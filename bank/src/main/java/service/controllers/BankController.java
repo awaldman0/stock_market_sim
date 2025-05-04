@@ -45,10 +45,13 @@ public class BankController {
 
     //create a new bank account
     @PostMapping(path="/accounts", consumes="application/json", produces="application/json")
-    public ResponseEntity<BankAccount> createAccount(@RequestBody Integer playerId, @RequestBody String accountName, @RequestBody Double initialFunds) {
+    public ResponseEntity<BankAccount> createAccount(@RequestBody Map<String, Object> requestBody) {
+        Integer playerId = (Integer) requestBody.get("clientId");
+        String accountName = (String) requestBody.get("accountName");   
+        Double initialFunds = (Double) requestBody.get("initialFunds");
         return ResponseEntity
                 .status(HttpStatus.OK)
-                .body(bankService.createAccount(playerId, accountName, 0));
+                .body(bankService.createAccount(playerId, accountName, initialFunds));
     }
 
     //remove a bank account
