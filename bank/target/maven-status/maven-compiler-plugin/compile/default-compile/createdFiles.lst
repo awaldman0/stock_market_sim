@@ -1,8 +1,0 @@
-service\dto\AccountRequest.class
-service\config\JacksonConfig.class
-service\bank\BankService.class
-service\Application.class
-service\dto\AmountRequest.class
-service\dto\ShareRequest.class
-service\controllers\BankController.class
-service\dto\BuyRequest.class

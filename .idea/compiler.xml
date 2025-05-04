@@ -19,7 +19,7 @@
       <module name="bank" options="-parameters" />
       <module name="company" options="-parameters" />
       <module name="core" options="-parameters" />
-      <module name="market" options="" />
+      <module name="market" options="-parameters" />
       <module name="player" options="-parameters" />
     </option>
   </component>
