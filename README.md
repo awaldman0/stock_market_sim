@@ -170,6 +170,6 @@ Request Body:
 - Alex Waldman ID: 25204001 Email: alexander.waldman@ucdconnect.ie
 
 ## Report
-[Link to Report](https://gitlab.com/ucd-cs-rem/comp30220-2025/ea-distributed/-/blob/main/ProjectReport.pdf)
+[Link to Report](https://gitlab.com/ucd-cs-rem/comp30220-2025/ea-distributed/-/blob/main/FinalProjectReport.pdf)
 
 ## Video - Embedded in Report
