@@ -1,8 +1,0 @@
-service\controllers\ShareRequest.class
-service\dto\SellRequest.class
-service\config\JacksonConfig.class
-service\Application.class
-service\dto\AmountRequest.class
-service\dto\ShareRequest.class
-service\controllers\CompanyController.class
-service\dto\BuyRequest.class
