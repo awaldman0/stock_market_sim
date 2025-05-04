@@ -1,93 +1,171 @@
-# ea-distributed
+# Distributed Stock Market Trading System
 
+A microservices-based stock market trading simulation system allowing players to create accounts, buy/sell stocks, and manage portfolios.
 
+## Overview
 
-## Getting started
+This project implements a distributed system architecture using Spring Boot microservices to simulate a stock market trading environment. The system consists of four main services:
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+1. **Bank Service** - Manages player accounts and financial transactions
+2. **Company Service** - Handles company information and share management
+3. **Market Service** - Coordinates trading activities and market operations
+4. **Player Service** - Manages player interactions and portfolio tracking
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## System Architecture
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/ucd-cs-rem/comp30220-2025/ea-distributed.git
-git branch -M main
-git push -uf origin main
+┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+│             │     │             │     │             │
+│ Player      │────▶│ Market      │────▶│ Company     │
+│ Service     │◀────│ Service     │◀────│ Service     │
+│ (Port 8083) │     │ (Port 8082) │     │ (Port 8081) │
+│             │     │             │     │             │
+└─────┬───────┘     └─────┬───────┘     └─────────────┘
+      │                   │
+      │                   │
+      ▼                   ▼
+┌─────────────┐     ┌─────────────┐
+│             │     │             │
+│ Bank        │◀────│ Core        │
+│ Service     │     │ Module      │
+│ (Port 8080) │     │             │
+│             │     │             │
+└─────────────┘     └─────────────┘
 ```
 
-## Integrate with your tools
+## Prerequisites
 
-- [ ] [Set up project integrations](https://gitlab.com/ucd-cs-rem/comp30220-2025/ea-distributed/-/settings/integrations)
+- Java 21
+- Maven
+- Docker and Docker Compose
 
-## Collaborate with your team
+## Installation and Setup
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
 
-## Test and Deploy
+### Build the application
 
-Use the built-in continuous integration in GitLab.
+```bash
+mvn clean package
+```
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### Run with Docker Compose
 
-***
+```bash
+docker-compose up --build
+```
 
-# Editing this README
+This will start all four services in Docker containers.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## Testing the Application
 
-## Suggestions for a good README
+You can test the application using Postman or curl commands. Here's a sequence to test the complete workflow:
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+### 1. Create a Player
 
-## Name
-Choose a self-explaining name for your project.
+**POST** `http://localhost:8083/players`
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Request Body:
+```json
+{
+  "name": "Natanael Cano",
+  "initialFunds": 10000.0
+}
+```
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+### 2. Create a Company
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+**POST** `http://localhost:8082/public-companies`
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+Request Body:
+```json
+{
+  "name": "Rancho Humilde",
+  "sharePrice": 100.0,
+  "shareMultiplier": 1.2,
+  "numShares": 1000
+}
+```
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### 3. Buy Shares
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+**POST** `http://localhost:8083/players/{playerId}/buy`
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+Request Body:
+```json
+{
+  "companyId": {companyId},
+  "quantity": 10
+}
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### 4. Check Player Portfolio
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+**GET** `http://localhost:8083/players/{playerId}/portfolio`
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+### 5. Sell Shares
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+**POST** `http://localhost:8083/players/{playerId}/sell`
 
-## License
-For open source projects, say how it is licensed.
+Request Body:
+```json
+{
+  "companyId": {companyId},
+  "quantity": 5
+}
+```
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## API Documentation
+
+### Bank Service (Port 8080)
+
+- `GET /` - Health check
+- `POST /accounts` - Create a new bank account
+- `GET /accounts/{clientId}` - Get a specific bank account
+- `DELETE /accounts/{clientId}` - Remove a bank account
+- `POST /accounts/{clientId}/deposit` - Deposit funds into a bank account
+- `POST /accounts/{clientId}/withdraw` - Withdraw funds from a bank account
+- `GET /accounts/{clientId}/balance` - Get the balance of a bank account
+
+### Company Service (Port 8081)
+
+- `GET /` - Health check
+- `GET /companies` - Get all companies
+- `POST /companies` - Create a new company
+- `GET /companies/{companyId}` - Get a specific company
+- `POST /companies/{companyId}/buy` - Buy shares from a company
+- `POST /companies/{companyId}/sell` - Sell shares back to a company
+
+### Market Service (Port 8082)
+
+- `GET /` - Health check
+- `GET /companies` - Get all companies in the market
+- `GET /company-dtos` - Get all companies as DTOs
+- `POST /public-companies` - Add a public company to the market
+- `GET /companies/{companyId}` - Get a specific company
+- `DELETE /companies/{companyId}` - Remove a company from the market
+- `POST /companies/{companyId}/buy` - Buy company shares
+- `POST /companies/{companyId}/sell` - Sell company shares
+- `GET /trades` - Get trade history
+
+### Player Service (Port 8083)
+
+- `GET /` - Health check
+- `GET /players` - Get all players
+- `POST /players` - Register a new player
+- `GET /players/{playerId}` - Get a specific player
+- `PUT /players/{playerId}` - Update player information
+- `DELETE /players/{playerId}` - Remove a player
+- `GET /players/{playerId}/portfolio` - Get a player's portfolio
+- `GET /players/{playerId}/portfolio/value` - Get the total value of a player's portfolio
+- `GET /players/{playerId}/assets` - Get a player's total assets
+- `POST /players/{playerId}/buy` - Buy shares for a player
+- `POST /players/{playerId}/sell` - Sell shares for a player
+
+
+
+## Authors
+
+- David Martinez
+- Ethan Epperson
+- Alex Waldman
+
