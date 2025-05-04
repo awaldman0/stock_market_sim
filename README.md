@@ -165,7 +165,7 @@ Request Body:
 
 ## Authors
 
-- David Martinez
-- Ethan Epperson
-- Alex Waldman
+- David Martinez ID: 25202624 Email: david.martinezmuraira@ucdconnect.ie
+- Ethan Epperson ID: 25201495 Email: ethan.epperson@ucdconnect.ie
+- Alex Waldman ID: 25204001 Email: alexander.waldman@ucdconnect.ie
 
