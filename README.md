@@ -171,3 +171,5 @@ Request Body:
 
 ## Report
 [Link to Report](https://gitlab.com/ucd-cs-rem/comp30220-2025/ea-distributed/-/blob/main/ProjectReport.pdf)
+
+## Video - Embedded in Report
