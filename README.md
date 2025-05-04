@@ -169,3 +169,5 @@ Request Body:
 - Ethan Epperson ID: 25201495 Email: ethan.epperson@ucdconnect.ie
 - Alex Waldman ID: 25204001 Email: alexander.waldman@ucdconnect.ie
 
+## Report
+[Link to Report](https://gitlab.com/ucd-cs-rem/comp30220-2025/ea-distributed/-/blob/main/ProjectReport.pdf)
